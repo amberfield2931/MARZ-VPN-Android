@@ -10,19 +10,20 @@ The original upstream README is kept as [`README.upstream.md`](README.upstream.m
 
 This program comes with ABSOLUTELY NO WARRANTY.
 
-## Current version: 1.0.4 (versionCode 1000400), Stable
+## Current version: 1.0.5 (versionCode 1000500), Stable
 
-The `main` branch (tag [`1.0.4-1000400`](https://github.com/amberfield2931/MARZ-VPN-Android/releases/tag/1.0.4-1000400))
-is the app source of the published **1.0.4**. New in 1.0.4: sign in with a 6-digit code that @MarzReality_bot sends in
-Telegram (typed in the app); email sign-in is unchanged.
+The `main` branch (tag [`1.0.5-1000500`](https://github.com/amberfield2931/MARZ-VPN-Android/releases/tag/1.0.5-1000500))
+is the app source of the published **1.0.5**. New in 1.0.5: when the VPN is connected but names cannot be resolved
+through it, the main screen says so and suggests another route or reconnecting. Since 1.0.4: sign in with a 6-digit code
+that @MarzReality_bot sends in Telegram (typed in the app); email sign-in is unchanged.
 
 | | |
 |---|---|
-| Download | [marzvpn.com/android](https://marzvpn.com/android) · GitHub release [`stable-2026-11-19`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-19) of MARZ-VPN-Apps · [SourceForge](https://sourceforge.net/projects/marz-vpn/) |
-| `MARZ-VPN-Android-1.0.4.apk` (Android 7.0+, arm64-v8a) SHA-256 | `c2537bbcaa3893a9d5f694b63d8d3fa405984b81a4a9df92c83eac3d406a8727` |
-| Complete corresponding source `MARZ-VPN-Android-1.0.4-corresponding-source.tar` SHA-256 | `00ffbf272772935c3ba821184102a7f25eb8b9bded40fc12422442c23e3df737` |
+| Download | [marzvpn.com/android](https://marzvpn.com/android) · GitHub release [`stable-2026-12-06`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-12-06) of MARZ-VPN-Apps · [SourceForge](https://sourceforge.net/projects/marz-vpn/) |
+| `MARZ-VPN-Android-1.0.5.apk` (Android 7.0+, arm64-v8a) SHA-256 | `e463fb85a14ccca3f32e8106a140758622dad1498ceceac1237a1145bfe29eac` |
+| Complete corresponding source `MARZ-VPN-Android-1.0.5-corresponding-source.tar` SHA-256 | `56164acb503561573bb6dd9f939a94f6fc9dd5a5323331b2f11f575078374558` |
 | APK signing certificate SHA-256 | `341f9b40054fafe26ce3afd2cd633f727d0aef1045d641b96c4c59990a10ff6a` |
-| MARZ development commit | `f6b9780db47d6d434e59d6672bdbb409b223bbb2` |
+| MARZ development commit | `aadf5ed4bf7c1b0f39a0837c685488feb7f73de9` |
 
 **Installing and updating.** Install the APK from [marzvpn.com/android](https://marzvpn.com/android).
 A newer MARZ VPN installs over the old one and keeps your sign-in and settings, because every release is
@@ -35,7 +36,8 @@ over a newer one without removing the app first.
 
 | Version | versionCode | Git tag (app source) | Release with APK and complete corresponding source |
 |---|---|---|---|
-| **1.0.4** (Stable, current) | 1000400 | [`1.0.4-1000400`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.4-1000400) | [MARZ-VPN-Apps `stable-2026-11-19`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-19) |
+| **1.0.5** (Stable, current) | 1000500 | [`1.0.5-1000500`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.5-1000500) | [MARZ-VPN-Apps `stable-2026-12-06`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-12-06) |
+| 1.0.4 | 1000400 | [`1.0.4-1000400`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.4-1000400) | [MARZ-VPN-Apps `stable-2026-11-19`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-19) |
 | 1.0.3 | 1000390 | [`1.0.3-1000390`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.3-1000390) | [MARZ-VPN-Apps `stable-2026-11-16`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-16) |
 | 1.0.2 | 1000093 | [`1.0.2-1000093`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.2-1000093) | [MARZ-VPN-Apps `stable-2026-11-05-2`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-05-2) |
 | 1.0.1 | 1000092 | [`1.0.1-1000092`](https://github.com/amberfield2931/MARZ-VPN-Android/tree/1.0.1-1000092) | [MARZ-VPN-Apps `stable-2026-11-04`](https://github.com/amberfield2931/MARZ-VPN-Apps/releases/tag/stable-2026-11-04) |
@@ -66,11 +68,12 @@ See [`BUILD-RELEASE.md`](BUILD-RELEASE.md). In short:
 3. Run `./gradlew :app:assembleOtherRelease`.
 4. Sign the result with your own key.
 
-`BUILD-RELEASE.md` is copied unchanged from the tar (for 1.0.4 its title and file names are up to date).
+`BUILD-RELEASE.md` is copied unchanged from the tar (for 1.0.5 its title and file names are up to date).
 
-The unsigned APKs come out as `app/build/outputs/apk/other/release/MARZ-VPN-1.0.4-<abi>-unsigned.apk`.
+The unsigned APKs come out as `app/build/outputs/apk/other/release/MARZ-VPN-1.0.5-<abi>-unsigned.apk`.
 
-**Checked on 2026-11-18.** The app was rebuilt offline from the app archive of `MARZ-VPN-Android-1.0.4-corresponding-source.tar`
+**1.0.5** was not rebuilt for its source bundle (`source-provenance.json`, `reproduced`); its Gradle files, `libbox.aar` and all
+dependencies are those of 1.0.4. **Checked on 2026-11-18 for 1.0.4.** The app was rebuilt offline from the app archive of `MARZ-VPN-Android-1.0.4-corresponding-source.tar`
 (Gradle 9.7.0, JDK 21, `--offline`). Every entry of all five rebuilt APKs (arm64-v8a, armeabi-v7a, x86, x86_64, universal) is
 identical to the published files, except the signature entries.
 

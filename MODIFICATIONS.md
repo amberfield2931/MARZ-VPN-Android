@@ -1,6 +1,6 @@
 # MARZ VPN for Android — modification notice
 
-This is the corresponding source of **MARZ VPN 1.0.4 (1000400)** (package `com.marzvpn.app`),
+This is the corresponding source of **MARZ VPN 1.0.5 (1000500)** (package `com.marzvpn.app`),
 built from the app source tarball in this archive.
 
 MARZ VPN is a **modified version of sing-box-for-android (SFA)**:
@@ -65,3 +65,6 @@ No signing key, password, token or user data is part of this source.
 ## Changes in 1.0.4 (1000400) against 1.0.3 (1000390)
 `marz-changes-1.0.3-to-1.0.4.patch`: sign-in with a one-time code from the MARZ VPN Telegram bot (the app asks the App API for a sign-in request, the user opens the bot, the bot shows a 6-digit code, the user enters it in the app); the code screen and its texts in English, Russian, Persian and Simplified Chinese. The engine `libbox` and every dependency are the same as in 1.0.3 and 1.0.2.
 `marz/tools/scan_source_bundle.py` (an internal pre-publication scanner, not used to build the app) is no longer included.
+
+## Changes in 1.0.5 (1000500) against 1.0.4 (1000400)
+`marz-changes-1.0.4-to-1.0.5.patch`: when the VPN is connected but names cannot be resolved through the tunnel, the main screen says so and suggests another route or reconnecting; the text in English, Russian, Persian and Simplified Chinese, and a unit test. The engine `libbox` and every dependency are the same as in 1.0.4.

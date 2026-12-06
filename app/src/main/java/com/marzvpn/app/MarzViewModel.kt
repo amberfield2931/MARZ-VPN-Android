@@ -84,10 +84,23 @@ data class RouteLatency(val state: State, val ms: Int) {
 
 /**
  * Whether the VPN really carries data, from [TunnelCheck] through the tunnel (never from the service
- * state alone). [Lost]/[NoNetwork] only after two failed checks in a row: [Lost] while the phone's own
- * network is online (so it is the VPN path), [NoNetwork] when the phone has no working network at all.
+ * state alone). [Lost]/[Dns]/[NoNetwork] only after two failed checks in a row: [Dns] when the phone's
+ * own network is online but names do not resolve (the tunnel's DoH chain is down), [Lost] when names do
+ * resolve but data does not go through, [NoNetwork] when the phone has no working network at all.
  */
-enum class TrafficState { Unknown, Ok, Lost, NoNetwork }
+enum class TrafficState { Unknown, Ok, Lost, NoNetwork, Dns }
+
+/**
+ * The state shown after two failed checks in a row, from what the check learned: [TunnelCheck] reports
+ * whether names resolved at all, and [NetworkIdentity] whether the phone itself has a network. A dead
+ * DNS chain is told apart from lost traffic and from a phone with no network, so the message names the
+ * real cause. Pure, so it is tested without the framework.
+ */
+fun failedTrafficState(dnsFailed: Boolean, phoneOnline: Boolean): TrafficState = when {
+    !phoneOnline -> TrafficState.NoNetwork
+    dnsFailed -> TrafficState.Dns
+    else -> TrafficState.Lost
+}
 
 sealed interface TelegramUi {
     data object Idle : TelegramUi
@@ -1026,7 +1039,7 @@ class MarzViewModel(app: android.app.Application) : AndroidViewModel(app) {
         if (epoch != checkEpoch || engine.state.value != EngineState.Connected) return
         when (result) {
             is TunnelCheck.Result.Ok -> {
-                if (_traffic.value == TrafficState.Lost || _traffic.value == TrafficState.NoNetwork) DiagJournal.log("check", "status shown", "Ok (recovered)")
+                if (_traffic.value != TrafficState.Ok && _traffic.value != TrafficState.Unknown) DiagJournal.log("check", "status shown", "Ok (recovered)")
                 _checkFailures.value = 0
                 _liveMs.value = result.ms
                 _traffic.value = TrafficState.Ok
@@ -1036,7 +1049,7 @@ class MarzViewModel(app: android.app.Application) : AndroidViewModel(app) {
                 _liveMs.value = null
                 android.util.Log.w("MarzTraffic", "check through the tunnel failed (dns=${result.dns}, in a row=${_checkFailures.value})")
                 if (_checkFailures.value >= 2) {
-                    val state = if (NetworkIdentity.underlyingOnline(getApplication())) TrafficState.Lost else TrafficState.NoNetwork
+                    val state = failedTrafficState(result.dns, NetworkIdentity.underlyingOnline(getApplication()))
                     if (_traffic.value != state) DiagJournal.log("check", "status shown", state.name)
                     _traffic.value = state
                 }

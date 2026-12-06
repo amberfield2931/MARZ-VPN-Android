@@ -165,7 +165,7 @@ private fun ConnectSection(
     val connected = state == EngineState.Connected
     // The service runs, but checks through the tunnel confirmed that no data gets through. The indicator stays on:
     // the user left the VPN on and it comes back by itself. Only the text below says what is happening.
-    val noData = connected && traffic == TrafficState.Lost
+    val noData = connected && (traffic == TrafficState.Lost || traffic == TrafficState.Dns)
     val busy = state == EngineState.Connecting || state == EngineState.Disconnecting || state == EngineState.Unknown
     val indicator = indicatorColor(canConnect, state, traffic)
     val container by animateColorAsState(
@@ -193,6 +193,7 @@ private fun ConnectSection(
                 EngineState.Connected -> when (traffic) {
                     TrafficState.Lost -> R.string.marz_status_no_traffic
                     TrafficState.NoNetwork -> R.string.marz_status_no_network
+                    TrafficState.Dns -> R.string.marz_dns_blocked
                     else -> R.string.marz_status_connected
                 }
                 EngineState.Disconnecting -> R.string.marz_status_disconnecting
@@ -222,6 +223,7 @@ private fun ConnectSection(
             error != null -> stringResource(R.string.marz_connect_error, error)
             connected && traffic == TrafficState.Lost -> stringResource(R.string.marz_no_traffic_hint)
             connected && traffic == TrafficState.NoNetwork -> stringResource(R.string.marz_no_network_hint)
+            connected && traffic == TrafficState.Dns -> stringResource(R.string.marz_dns_blocked_hint)
             source == ConfigSource.None && account is AccountState.SignedIn -> stringResource(R.string.marz_connect_no_plan)
             source == ConfigSource.None -> stringResource(R.string.marz_connect_need_login)
             source == ConfigSource.EngineerProfile -> stringResource(R.string.marz_connect_engineer_profile)

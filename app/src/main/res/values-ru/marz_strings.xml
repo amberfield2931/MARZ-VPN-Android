@@ -98,6 +98,8 @@
     <string name="marz_no_traffic_hint">VPN включён, но данные не проходят. Выберите другой маршрут или переподключитесь.</string>
     <string name="marz_no_network_hint">VPN остаётся включённым и восстановится сам, когда появится сеть.</string>
     <string name="marz_status_no_network">Нет подключения к интернету</string>
+    <string name="marz_dns_blocked">DNS не работает</string>
+    <string name="marz_dns_blocked_hint">VPN включён, но имена не разрешаются. Выберите другой маршрут или переподключитесь.</string>
     <string name="marz_status_disconnecting">Отключение…</string>
     <string name="marz_connect_need_login">Войдите, чтобы получить настройки подключения</string>
     <string name="marz_connect_engineer_profile">Используется инженерный тестовый профиль из диагностики</string>
